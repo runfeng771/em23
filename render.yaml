@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: email-management-system
+    env: docker
+    repo: https://github.com/runfeng771/em17
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheck:
+      path: /api/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./dev.db
+    disk:
+      name: data
+      mountPath: /app
+      sizeGB: 1
+    buildCommand: ""
+    startCommand: ""
+
+# Optional: Add a background worker for email synchronization
+#  - type: worker
+#    name: email-sync-worker
+#    env: docker
+#    repo: https://github.com/runfeng771/em17
+#    branch: main
+#    dockerfilePath: ./Dockerfile.worker
+#    dockerContext: .
+#    envVars:
+#      - key: NODE_ENV
+#        value: production
+#      - key: DATABASE_URL
+#        value: file:./dev.db
+#      - key: WORKER_TYPE
+#        value: email-sync
+#    disk:
+#      name: data
+#      mountPath: /app
+#      sizeGB: 1
